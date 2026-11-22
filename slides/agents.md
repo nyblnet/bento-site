@@ -1,6 +1,6 @@
 # bento/slides — for AI agents
 
-**Guide version `1.2.13`** · document format `bento/slides` (v1). This
+**Guide version `1.3.0`** · document format `bento/slides` (v1). This
 guide matches the bento/slides shell of the same version. A deck's `#bento-doc`
 JSON is always the source of truth — if it was written by a newer shell it may
 carry features beyond this guide; unknown keys are ignored, never fatal.
@@ -314,7 +314,11 @@ without them — and elements should carry the full field set shown.
   `lineHeight`, optional `letterSpacing`.
 - **shape**: `shape` = `rect|ellipse|triangle|arrow|line|path`, `fill`, `stroke`,
   `strokeWidth`, `radius` (rect corner). Optional `fillGradient`
-  `{angle, stops:[{at:0..1, color}]}` (CSS-convention angle). Lines take
+  `{angle, stops:[{at:0..1, color}]}` (CSS-convention angle).
+  Optional, newer: `fillGradient.kind:"radial"` (+`cx`,`cy`,`r`),
+  `strokeAlign` (`inside|center|outside`), `strokeDashes:[dash,gap]`, rect
+  `radii:[tl,tr,br,bl]`, `flipX`/`flipY`, `hidden`, `alt`. A frame is a `rect`
+  with `layout`, and its children carry `parentId` (see format.md). Lines take
   their color from `fill` and draw horizontally across the box (rotate for
   vertical); `strokeStyle: solid|dashed|dotted`; tips `lineStart`/`lineEnd`
   = `arrow|dot|bar`. A `path` is a free vector: `d` (SVG path data) +

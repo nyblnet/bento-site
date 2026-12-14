@@ -3,7 +3,7 @@
   "$id": "https://bento.page/schema/slides.json",
   "title": "bento/slides document",
   "description": "The #bento-doc JSON of a Bento Slides file, generated from the app's validation tables. Guide: https://bento.page/agents.md",
-  "x-bento-version": "1.3.1",
+  "x-bento-version": "1.3.2",
   "$ref": "#/$defs/doc",
   "$defs": {
     "prop-fx": {
@@ -450,6 +450,23 @@
         },
         "locked": {
           "type": "boolean"
+        },
+        "morph": {
+          "type": "object",
+          "properties": {
+            "animatePath": {
+              "type": "boolean"
+            },
+            "duration": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 30
+            },
+            "infinite": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
         },
         "morphId": {
           "type": "string",
@@ -926,6 +943,11 @@
         },
         "hidden": {
           "type": "boolean"
+        },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
         },
         "id": {
           "type": "string",
@@ -1536,6 +1558,11 @@
         "hidden": {
           "type": "boolean"
         },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
+        },
         "id": {
           "type": "string",
           "maxLength": 200,
@@ -1774,6 +1801,11 @@
         },
         "hidden": {
           "type": "boolean"
+        },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
         },
         "id": {
           "type": "string",
@@ -2015,6 +2047,11 @@
         },
         "hidden": {
           "type": "boolean"
+        },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
         },
         "id": {
           "type": "string",
@@ -2379,6 +2416,11 @@
         "hidden": {
           "type": "boolean"
         },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
+        },
         "id": {
           "type": "string",
           "maxLength": 200,
@@ -2619,6 +2661,11 @@
         },
         "hidden": {
           "type": "boolean"
+        },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
         },
         "id": {
           "type": "string",
@@ -2888,6 +2935,11 @@
         "hidden": {
           "type": "boolean"
         },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
+        },
         "id": {
           "type": "string",
           "maxLength": 200,
@@ -3155,6 +3207,11 @@
         "hidden": {
           "type": "boolean"
         },
+        "html": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "kept by a type change (a text box that became this element keeps an empty text field); empty unless the element is text; never drawn"
+        },
         "id": {
           "type": "string",
           "maxLength": 200,
@@ -3173,6 +3230,23 @@
         },
         "locked": {
           "type": "boolean"
+        },
+        "morph": {
+          "type": "object",
+          "properties": {
+            "animatePath": {
+              "type": "boolean"
+            },
+            "duration": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 30
+            },
+            "infinite": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
         },
         "morphId": {
           "type": "string",
@@ -3560,6 +3634,29 @@
           "maxLength": 64,
           "description": "slide background"
         },
+        "brand": {
+          "type": "object",
+          "properties": {
+            "logo": {
+              "type": "string",
+              "maxLength": 262144,
+              "pattern": "^data:image/",
+              "description": "topbar logo picture, held inline: a \"data:image/…\" URI (an SVG logo is data:image/svg+xml); drawn as an image, never as markup"
+            },
+            "logoDark": {
+              "type": "string",
+              "maxLength": 262144,
+              "pattern": "^data:image/",
+              "description": "dark-chrome variant of logo, same form; falls back to logo"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "topbar wordmark label; omit for default \"bento/slides\", empty string for mark only"
+            }
+          },
+          "additionalProperties": false
+        },
         "chartPalette": {
           "type": "array",
           "maxItems": 64,
@@ -3634,6 +3731,16 @@
           "type": "string",
           "maxLength": 300,
           "description": "display face for headings; absent = fontFamily"
+        },
+        "morphExitColor": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "blueprint morph disappearing-token colour; absent = architectural redline"
+        },
+        "morphPathColor": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "blueprint morph path colour; absent = classic blueprint blue"
         },
         "palette": {
           "type": "object",
